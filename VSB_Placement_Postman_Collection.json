@@ -1,0 +1,178 @@
+{
+  "info": {
+    "_postman_id": "922525-vsb-pms-collection-2026",
+    "name": "V.S.B. Engineering College - Placement Management System API",
+    "description": "Comprehensive REST API Collection for V.S.B. Engineering College Placement Management System (PMS) CRUD operations, analytics, and authentication.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Authentication & Diagnostics",
+      "item": [
+        {
+          "name": "System Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/health/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "health", ""]
+            }
+          }
+        },
+        {
+          "name": "TPO Admin Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"vsb@placement2026\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Placement Records (CRUD)",
+      "item": [
+        {
+          "name": "List All Placements (Filtered/Sorted)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/students/?search=&department=&placement_status=&ordering=-created_at",
+              "host": ["{{base_url}}"],
+              "path": ["api", "students", ""],
+              "query": [
+                { "key": "search", "value": "" },
+                { "key": "department", "value": "" },
+                { "key": "placement_status", "value": "" },
+                { "key": "ordering", "value": "-created_at" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Student Placement Record (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"register_number\": \"922525205108\",\n  \"full_name\": \"Praveen Kumar R\",\n  \"department\": \"Computer Science & Engineering\",\n  \"cgpa\": \"8.65\",\n  \"email\": \"praveen.kumar@vsb.ac.in\",\n  \"phone\": \"9876543219\",\n  \"placement_status\": \"Placed\",\n  \"company_name\": \"Zoho Corporation\",\n  \"package_lpa\": \"8.50\",\n  \"offer_date\": \"2026-09-10\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/students/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "students", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Single Student Record (200 / 404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/students/1/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "students", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Update Student Record (200 / 400)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"register_number\": \"922525205102\",\n  \"full_name\": \"Mohammad Sameer A\",\n  \"department\": \"Information Technology\",\n  \"cgpa\": \"7.74\",\n  \"email\": \"mohammad.sameer@vsb.ac.in\",\n  \"phone\": \"9876543210\",\n  \"placement_status\": \"Placed\",\n  \"company_name\": \"Google Corporation\",\n  \"package_lpa\": \"22.00\",\n  \"offer_date\": \"2026-08-15\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/students/1/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "students", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Delete Student Record (204 / 404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/students/1/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "students", "1", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Analytics & KPI Statistics",
+      "item": [
+        {
+          "name": "Get Placement KPI Metrics & Department Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/students/statistics/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "students", "statistics", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Company Drives Reference",
+      "item": [
+        {
+          "name": "List Company Drives",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/drives/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "drives", ""]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ]
+}
