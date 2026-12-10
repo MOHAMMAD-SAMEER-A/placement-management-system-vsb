@@ -179,3 +179,12 @@ class StudentPlacementAPITests(APITestCase):
         self.assertIn('placement_percentage', data)
         self.assertIn('average_package_lpa', data)
         self.assertIn('highest_package_lpa', data)
+
+    def test_12_health_check_and_spa_root(self):
+        """Test the Render health check endpoint and root SPA fallback route."""
+        health_res = self.client.get(reverse('health-check'))
+        self.assertEqual(health_res.status_code, status.HTTP_200_OK)
+        self.assertEqual(health_res.data['status'], 'healthy')
+
+        root_res = self.client.get('/')
+        self.assertEqual(root_res.status_code, status.HTTP_200_OK)

@@ -260,7 +260,33 @@ npm run dev
 
 ---
 
-## 12. Challenges and Solutions
+## 12. Render Deployment Guide
+
+This repository is configured for one-click deployment on **Render** using `render.yaml` and `Dockerfile` (serving both the built React SPA and the Django REST API from a single Render Web Service backed by Render PostgreSQL).
+
+### Option A: Deploy via Render Blueprint (Recommended)
+1. Push the repository changes (`render.yaml`, `Dockerfile`, `.dockerignore`, `backend/`, `frontend/`) to GitHub.
+2. Open the [Render Dashboard](https://dashboard.render.com/) and click **New +** → **Blueprint**.
+3. Select the `placement-management-system-vsb` repository and approve the Blueprint.
+4. Render will automatically:
+   - Provision the PostgreSQL database (`vsb-pms-db`).
+   - Build the multi-stage Docker image (`frontend` Vite build + `backend` Django/Gunicorn/WhiteNoise).
+   - Run database migrations and automatically seed the initial V.S.B. student records and company drives if the database is empty.
+   - Verify service readiness using `/api/health/`.
+
+### Option B: Manual Render Web Service (Docker)
+1. In Render Dashboard, click **New +** → **Web Service** and connect the GitHub repository.
+2. Select **Docker** as the Runtime (Render automatically detects `./Dockerfile`).
+3. Set environment variables:
+   - `DEBUG=False`
+   - `SECRET_KEY=<random-secret-string>`
+   - `ALLOWED_HOSTS=.onrender.com`
+   - `DATABASE_URL=<your-render-postgres-internal-url>` (optional; falls back to SQLite if omitted)
+4. Set **Health Check Path** to `/api/health/` and deploy.
+
+---
+
+## 13. Challenges and Solutions
 
 | # | Challenge Encountered | Technical Solution Implemented |
 | :--- | :--- | :--- |
@@ -271,7 +297,7 @@ npm run dev
 
 ---
 
-## 13. Future Enhancements
+## 14. Future Enhancements
 
 - **Automated Offer Letter OCR:** Integrate Tesseract/Vision API to parse uploaded offer letters and auto-populate compensation packages.
 - **WhatsApp / SMS Drive Alerts:** Direct notification integration to broadcast upcoming campus interview schedules to shortlisted students.
@@ -280,7 +306,7 @@ npm run dev
 
 ---
 
-## 14. Git Repository & Submission Details
+## 15. Git Repository & Submission Details
 
 ### Recommended Git Commit Sequence
 ```bash
