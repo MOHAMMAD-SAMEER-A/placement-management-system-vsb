@@ -260,29 +260,22 @@ npm run dev
 
 ---
 
-## 12. Render Deployment Guide
+## 12. Netlify Deployment Guide
 
-This repository is configured for one-click deployment on **Render** using `render.yaml` and `Dockerfile` (serving both the built React SPA and the Django REST API from a single Render Web Service backed by Render PostgreSQL).
+This repository is configured for one-click deployment on **Netlify** using `netlify.toml` and **Netlify Functions + Netlify Blobs** (`netlify/functions/api.mjs`).
 
-### Option A: Deploy via Render Blueprint (Recommended)
-1. Push the repository changes (`render.yaml`, `Dockerfile`, `.dockerignore`, `backend/`, `frontend/`) to GitHub.
-2. Open the [Render Dashboard](https://dashboard.render.com/) and click **New +** → **Blueprint**.
-3. Select the `placement-management-system-vsb` repository and approve the Blueprint.
-4. Render will automatically:
-   - Provision the PostgreSQL database (`vsb-pms-db`).
-   - Build the multi-stage Docker image (`frontend` Vite build + `backend` Django/Gunicorn/WhiteNoise).
-   - Run database migrations and automatically seed the initial V.S.B. student records and company drives if the database is empty.
-   - Verify service readiness using `/api/health/`.
+- **Frontend:** Vite + React SPA built from `frontend/` and published from `frontend/dist`.
+- **Serverless Backend API:** `netlify/functions/api.mjs` implements all `/api/*` endpoints (`/api/students/`, `/api/students/statistics/`, `/api/drives/`, `/api/auth/login/`, `/api/health/`) with identical V.S.B. validation rules and persistent storage via `@netlify/blobs`.
+- **Local / Academic Django Backend:** The full Python/Django REST Framework backend in `backend/` remains intact for local development and evaluation.
 
-### Option B: Manual Render Web Service (Docker)
-1. In Render Dashboard, click **New +** → **Web Service** and connect the GitHub repository.
-2. Select **Docker** as the Runtime (Render automatically detects `./Dockerfile`).
-3. Set environment variables:
-   - `DEBUG=False`
-   - `SECRET_KEY=<random-secret-string>`
-   - `ALLOWED_HOSTS=.onrender.com`
-   - `DATABASE_URL=<your-render-postgres-internal-url>` (optional; falls back to SQLite if omitted)
-4. Set **Health Check Path** to `/api/health/` and deploy.
+### Deploy to Netlify
+1. Push the repository to GitHub (with `netlify.toml`, `netlify/functions/`, and `frontend/`).
+2. In the [Netlify Dashboard](https://app.netlify.com/), click **Add new site** → **Import an existing project**, and connect `placement-management-system-vsb`.
+3. Netlify automatically reads `netlify.toml`:
+   - **Build command:** `npm --prefix netlify/functions install --omit=dev --no-audit --no-fund && npm --prefix frontend ci && npm --prefix frontend run build`
+   - **Publish directory:** `frontend/dist`
+   - **Functions directory:** `netlify/functions`
+4. Click **Deploy site**. Once deployed, the React frontend, `/api/*` serverless endpoints, and Netlify Blobs persistence work automatically without needing a separate Render server.
 
 ---
 
