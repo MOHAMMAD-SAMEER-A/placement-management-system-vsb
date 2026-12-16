@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createApiHandler, createMemoryStore } from './api.mjs';
+import { createApiHandler, createMemoryStore } from '../functions/api.mjs';
 
 function makeRequest(path, { method = 'GET', body = null } = {}) {
   const init = { method, headers: {} };
